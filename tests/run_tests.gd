@@ -17,6 +17,7 @@ func _ready() -> void:
 	_test_fifty_six()
 	_test_house_keeps_upgrades()
 	_test_place_art()
+	_test_r02()
 	await _test_boot()
 	print("CHECKS %d FAILURES %d" % [checks, failures.size()])
 	for failure in failures:
@@ -232,6 +233,11 @@ func _test_place_art() -> void:
 		var file := FileAccess.open(path, FileAccess.READ)
 		var length := file.get_length() if file != null else 0
 		check(length > 200000, "%s matches the male player, bytes=%d" % [path, length])
+
+
+func _test_r02() -> void:
+	var suite = load("res://tests/r02_checks.gd").new()
+	suite.run(self)
 
 
 func check(condition: bool, message: String) -> void:
